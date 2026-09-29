@@ -108,6 +108,21 @@ export const authService = {
       throw new Error('Invalid credentials');
     }
 
+    // Reconcile textbook vocabulary for existing accounts as well as new ones.
+    // This repairs cards missed by older Hanzi-only deduplication without making
+    // a seed failure prevent the user from signing in.
+    let currentSettings = user.settings;
+    try {
+      await seedVocabForUser(user.id);
+      const refreshedUser = await prisma.user.findUnique({
+        where: { id: user.id },
+        select: { settings: true },
+      });
+      if (refreshedUser) currentSettings = refreshedUser.settings;
+    } catch (error) {
+      console.error('Failed to reconcile vocabulary during login:', error);
+    }
+
     // Generate tokens
     const accessToken = jwt.sign({ userId: user.id }, JWT_SECRET, {
       expiresIn: '1d',
@@ -122,7 +137,7 @@ export const authService = {
         id: user.id,
         username: user.username,
         createdAt: user.createdAt,
-        settings: user.settings,
+        settings: currentSettings,
       },
       accessToken,
       refreshToken,

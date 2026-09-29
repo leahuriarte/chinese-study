@@ -14,6 +14,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
     "seed:vocab": "tsx src/scripts/seedVocab.ts",
+    "test:vocab": "node --import tsx --test src/data/integratedChineseVocabPart3.test.ts src/utils/integratedChineseSeed.test.ts",
     "postinstall": "prisma generate"
   },
   "keywords": [

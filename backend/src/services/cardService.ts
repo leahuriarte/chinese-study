@@ -3,13 +3,18 @@ import { integratedChineseVocab } from '../data/integratedChineseVocab.js';
 import { integratedChineseVocabPart2 } from '../data/integratedChineseVocabPart2.js';
 import { integratedChineseVocabPart3 } from '../data/integratedChineseVocabPart3.js';
 import { getHanziSearchVariants } from '../utils/hanziConversion.js';
+import { getIntegratedChineseSeedKey } from '../utils/integratedChineseSeed.js';
 
-// Set of all pre-seeded hanzi for quick lookup
-const preSeededHanzi = new Set([
-  ...integratedChineseVocab.map(v => v.hanzi),
-  ...integratedChineseVocabPart2.map(v => v.hanzi),
-  ...integratedChineseVocabPart3.map(v => v.hanzi),
-]);
+// Lesson-specific identities for every pre-seeded textbook entry.
+const preSeededKeys = new Set(
+  [
+    ...integratedChineseVocab,
+    ...integratedChineseVocabPart2,
+    ...integratedChineseVocabPart3,
+  ]
+    .map(getIntegratedChineseSeedKey)
+    .filter((key): key is string => key !== null),
+);
 
 export interface CreateCardData {
   hanzi: string;
@@ -147,8 +152,10 @@ export const cardService = {
       throw new Error('Card not found');
     }
 
-    // If this is a pre-seeded card, track it so it doesn't get re-seeded
-    if (preSeededHanzi.has(card.hanzi)) {
+    // If this is a pre-seeded card, track this exact textbook occurrence so it
+    // does not get re-seeded without hiding the same Hanzi in another lesson.
+    const seedKey = getIntegratedChineseSeedKey(card);
+    if (seedKey && preSeededKeys.has(seedKey)) {
       const user = await prisma.user.findUnique({
         where: { id: userId },
         select: { settings: true },
@@ -157,8 +164,8 @@ export const cardService = {
       const settings = (user?.settings as Record<string, any>) || {};
       const deletedVocab: string[] = settings.deletedVocab || [];
 
-      if (!deletedVocab.includes(card.hanzi)) {
-        deletedVocab.push(card.hanzi);
+      if (!deletedVocab.includes(seedKey)) {
+        deletedVocab.push(seedKey);
         await prisma.user.update({
           where: { id: userId },
           data: {

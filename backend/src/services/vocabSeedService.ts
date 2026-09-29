@@ -2,6 +2,10 @@ import prisma from '../db.js';
 import { integratedChineseVocab, parseICTag } from '../data/integratedChineseVocab.js';
 import { integratedChineseVocabPart2 } from '../data/integratedChineseVocabPart2.js';
 import { integratedChineseVocabPart3 } from '../data/integratedChineseVocabPart3.js';
+import {
+  getIntegratedChineseSeedKey,
+  resolveDeletedVocabKeys,
+} from '../utils/integratedChineseSeed.js';
 
 // Combined vocabulary from all preloaded Integrated Chinese volumes.
 const allIntegratedChineseVocab = [
@@ -15,11 +19,6 @@ const allIntegratedChineseLessonTags = [
     allIntegratedChineseVocab.flatMap(v => v.tags.filter(tag => /^IC\d+-L\d+$/.test(tag)))
   ),
 ];
-
-function getIntegratedChineseSeedKey(hanzi: string, tags: string[]): string {
-  const icTag = tags.find(tag => /^IC\d+-L\d+$/.test(tag));
-  return `${hanzi}|${icTag ?? 'untagged'}`;
-}
 
 /**
  * Seeds the Integrated Chinese vocabulary for a user.
@@ -42,10 +41,17 @@ export async function seedVocabForUser(userId: string): Promise<{ created: numbe
     existingCards.flatMap(c => {
       const keys = c.tags
         .filter(tag => /^IC\d+-L\d+$/.test(tag))
-        .map(tag => getIntegratedChineseSeedKey(c.hanzi, [tag]));
+        .map(tag => getIntegratedChineseSeedKey({ hanzi: c.hanzi, tags: [tag] }))
+        .filter((key): key is string => key !== null);
 
       if (c.textbookPart && c.lessonNumber) {
-        keys.push(getIntegratedChineseSeedKey(c.hanzi, [`IC${c.textbookPart}-L${c.lessonNumber}`]));
+        const fieldKey = getIntegratedChineseSeedKey({
+          hanzi: c.hanzi,
+          tags: [],
+          textbookPart: c.textbookPart,
+          lessonNumber: c.lessonNumber,
+        });
+        if (fieldKey) keys.push(fieldKey);
       }
 
       return keys;
@@ -60,11 +66,28 @@ export async function seedVocabForUser(userId: string): Promise<{ created: numbe
 
   const settings = (user?.settings as Record<string, any>) || {};
   const deletedVocab: string[] = settings.deletedVocab || [];
-  const deletedHanzi = new Set(deletedVocab);
+  const resolvedDeletedVocab = resolveDeletedVocabKeys(
+    deletedVocab,
+    existingSeedKeys,
+    allIntegratedChineseVocab,
+  );
+  const deletedSeedKeys = new Set(resolvedDeletedVocab);
 
-  // Filter out vocab that already exists for the same textbook lesson OR was deliberately deleted.
+  // Persist the lesson-specific form so future volumes cannot be suppressed by
+  // an ambiguous legacy Hanzi-only deletion marker.
+  if (JSON.stringify(resolvedDeletedVocab) !== JSON.stringify(deletedVocab)) {
+    await prisma.user.update({
+      where: { id: userId },
+      data: { settings: { ...settings, deletedVocab: resolvedDeletedVocab } },
+    });
+  }
+
+  // Filter out vocab that already exists or was deliberately deleted in this exact lesson.
   const newVocab = allIntegratedChineseVocab.filter(
-    v => !existingSeedKeys.has(getIntegratedChineseSeedKey(v.hanzi, v.tags)) && !deletedHanzi.has(v.hanzi)
+    v => {
+      const seedKey = getIntegratedChineseSeedKey(v);
+      return seedKey !== null && !existingSeedKeys.has(seedKey) && !deletedSeedKeys.has(seedKey);
+    }
   );
 
   if (newVocab.length === 0) {
