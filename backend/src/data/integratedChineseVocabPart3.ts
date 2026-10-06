@@ -1,5 +1,5 @@
 // Integrated Chinese Volume 3 - Complete Vocabulary Index (Simplified)
-// 284 vocabulary items from Lessons 1-10
+// 326 vocabulary items from Lessons 1-10
 // Extracted from the user-provided textbook PDF.
 
 import { VocabItem } from './integratedChineseVocab.js';
@@ -86,6 +86,13 @@ export const integratedChineseVocabPart3: VocabItem[] = [
   { hanzi: "辣", pinyin: "la", pinyinDisplay: "là", english: "spicy", tags: ["IC3-L3", "adjective"] },
   { hanzi: "考虑", pinyin: "kaolv", pinyinDisplay: "kǎolǜ", english: "to consider", tags: ["IC3-L3", "verb"] },
   { hanzi: "主意", pinyin: "zhuyi", pinyinDisplay: "zhúyi", english: "idea", tags: ["IC3-L3", "noun"] },
+  { hanzi: "微信", pinyin: "weixin", pinyinDisplay: "Wēixìn", english: "WeChat", tags: ["IC3-L3", "proper noun"] },
+  { hanzi: "丽莎", pinyin: "lisha", pinyinDisplay: "Lìshā", english: "(a personal name)", tags: ["IC3-L3", "proper noun"] },
+  { hanzi: "林雪梅", pinyin: "linxuemei", pinyinDisplay: "Lín Xuěméi", english: "(a personal name)", tags: ["IC3-L3", "proper noun"] },
+  { hanzi: "杭州", pinyin: "hangzhou", pinyinDisplay: "Hángzhōu", english: "Hangzhou", tags: ["IC3-L3", "proper noun"] },
+  { hanzi: "四川", pinyin: "sichuan", pinyinDisplay: "Sìchuān", english: "Sichuan", tags: ["IC3-L3", "proper noun"] },
+  { hanzi: "湖南", pinyin: "hunan", pinyinDisplay: "Húnán", english: "Hunan", tags: ["IC3-L3", "proper noun"] },
+  { hanzi: "广东", pinyin: "guangdong", pinyinDisplay: "Guǎngdōng", english: "Guangdong", tags: ["IC3-L3", "proper noun"] },
 
   // Lesson 4
   { hanzi: "像", pinyin: "xiang", pinyinDisplay: "xiàng", english: "to resemble, to be like", tags: ["IC3-L4", "verb"] },
@@ -112,6 +119,11 @@ export const integratedChineseVocabPart3: VocabItem[] = [
   { hanzi: "标准", pinyin: "biaozhun", pinyinDisplay: "biāozhǔn", english: "criterion; standard", tags: ["IC3-L4", "noun", "adjective"] },
   { hanzi: "在乎", pinyin: "zaihu", pinyinDisplay: "zàihu", english: "to mind, to care", tags: ["IC3-L4", "verb"] },
   { hanzi: "同意", pinyin: "tongyi", pinyinDisplay: "tóngyì", english: "to agree", tags: ["IC3-L4", "verb"] },
+  { hanzi: "好看", pinyin: "haokan", pinyinDisplay: "hǎokàn", english: "nice-looking, attractive", tags: ["IC3-L4", "adjective"] },
+  { hanzi: "一会儿", pinyin: "yihuir", pinyinDisplay: "yíhuìr", english: "in a moment, a little while", tags: ["IC3-L4", "noun", "measure word"] },
+  { hanzi: "现金", pinyin: "xianjin", pinyinDisplay: "xiànjīn", english: "cash", tags: ["IC3-L4", "noun"] },
+  { hanzi: "加", pinyin: "jia", pinyinDisplay: "jiā", english: "to add", tags: ["IC3-L4", "verb"] },
+  { hanzi: "税", pinyin: "shui", pinyinDisplay: "shuì", english: "tax", tags: ["IC3-L4", "noun"] },
 
   // Lesson 5
   { hanzi: "选", pinyin: "xuan", pinyinDisplay: "xuǎn", english: "to choose", tags: ["IC3-L5", "verb"] },
@@ -145,6 +157,13 @@ export const integratedChineseVocabPart3: VocabItem[] = [
   { hanzi: "金融", pinyin: "jinrong", pinyinDisplay: "jīnróng", english: "finance, banking", tags: ["IC3-L5", "noun"] },
   { hanzi: "整天", pinyin: "zhengtian", pinyinDisplay: "zhěng tiān", english: "all day long", tags: ["IC3-L5"] },
   { hanzi: "数字", pinyin: "shuzi", pinyinDisplay: "shùzì", english: "numeral, figure, digit", tags: ["IC3-L5", "noun"] },
+  // Continuation of Lesson 5's numbered vocabulary table (textbook page 136).
+  { hanzi: "打交道", pinyin: "dajiaodao", pinyinDisplay: "dǎ jiāodào", english: "to deal with", tags: ["IC3-L5", "verb-object"] },
+  { hanzi: "哲学", pinyin: "zhexue", pinyinDisplay: "zhéxué", english: "philosophy", tags: ["IC3-L5", "noun"] },
+  { hanzi: "管", pinyin: "guan", pinyinDisplay: "guǎn", english: "to control, manage; to mind, to care about", tags: ["IC3-L5", "verb"] },
+  { hanzi: "申请", pinyin: "shenqing", pinyinDisplay: "shēnqǐng", english: "to apply (to a school or job)", tags: ["IC3-L5", "verb"] },
+  { hanzi: "省下来", pinyin: "shengxialai", pinyinDisplay: "shěng xia lai", english: "to save (money, time)", tags: ["IC3-L5", "verb-complement"] },
+  { hanzi: "李哲", pinyin: "lizhe", pinyinDisplay: "Lǐ Zhé", english: "(a personal name)", tags: ["IC3-L5", "proper noun"] },
 
   // Lesson 6
   { hanzi: "心事", pinyin: "xinshi", pinyinDisplay: "xīnshì", english: "something that weighs on one's mind", tags: ["IC3-L6", "noun"] },
@@ -246,6 +265,10 @@ export const integratedChineseVocabPart3: VocabItem[] = [
   { hanzi: "猫", pinyin: "mao", pinyinDisplay: "māo", english: "cat", tags: ["IC3-L8", "noun"] },
   { hanzi: "读书", pinyin: "dushu", pinyinDisplay: "dú shū", english: "to attend school, to study, to read aloud", tags: ["IC3-L8", "verb-object"] },
   { hanzi: "借", pinyin: "jie", pinyinDisplay: "jiè", english: "to borrow, to lend", tags: ["IC3-L8", "verb"] },
+  { hanzi: "欠", pinyin: "qian", pinyinDisplay: "qiàn", english: "to owe", tags: ["IC3-L8", "verb"] },
+  { hanzi: "银行", pinyin: "yinhang", pinyinDisplay: "yínháng", english: "bank", tags: ["IC3-L8", "noun"] },
+  { hanzi: "难怪", pinyin: "nanguai", pinyinDisplay: "nánguài", english: "no wonder", tags: ["IC3-L8", "adverb"] },
+  { hanzi: "乖", pinyin: "guai", pinyinDisplay: "guāi", english: "obedient, well-behaved (of children)", tags: ["IC3-L8", "adjective"] },
 
   // Lesson 9
   { hanzi: "移民", pinyin: "yimin", pinyinDisplay: "yímín", english: "immigrant; to immigrate", tags: ["IC3-L9", "noun", "verb"] },
@@ -273,6 +296,13 @@ export const integratedChineseVocabPart3: VocabItem[] = [
   { hanzi: "完全", pinyin: "wanquan", pinyinDisplay: "wánquán", english: "completely, fully; complete, whole", tags: ["IC3-L9", "adverb", "adjective"] },
   { hanzi: "理解", pinyin: "lijie", pinyinDisplay: "lǐjiě", english: "to understand", tags: ["IC3-L9", "verb"] },
   { hanzi: "望子成龙", pinyin: "wangzichenglong", pinyinDisplay: "wàng zǐ chéng lóng", english: "to hope that one's son will become successful (lit. to hope that one's son will become a dragon)", tags: ["IC3-L9"] },
+  { hanzi: "望女成凤", pinyin: "wangnvchengfeng", pinyinDisplay: "wàng nǚ chéng fèng", english: "to hope that one's daughter will become successful (lit. to hope that one's daughter will become a phoenix)", tags: ["IC3-L9"] },
+  { hanzi: "番", pinyin: "fan", pinyinDisplay: "fān", english: "(measure word for type or kind)", tags: ["IC3-L9", "measure word"] },
+  { hanzi: "事业", pinyin: "shiye", pinyinDisplay: "shìyè", english: "career, undertaking", tags: ["IC3-L9", "noun"] },
+  { hanzi: "社会", pinyin: "shehui", pinyinDisplay: "shèhuì", english: "society", tags: ["IC3-L9", "noun"] },
+  { hanzi: "知识", pinyin: "zhishi", pinyinDisplay: "zhīshi", english: "knowledge", tags: ["IC3-L9", "noun"] },
+  { hanzi: "不是…，而是…", pinyin: "bushi...ershi...", pinyinDisplay: "búshì . . . , érshì . . .", english: "it's not . . . but . . . [See Grammar 3.]", tags: ["IC3-L9", "conjunction"] },
+  { hanzi: "墨西哥", pinyin: "moxige", pinyinDisplay: "Mòxīgē", english: "Mexico", tags: ["IC3-L9", "proper noun"] },
 
   // Lesson 10
   { hanzi: "地理", pinyin: "dili", pinyinDisplay: "dìlǐ", english: "geography", tags: ["IC3-L10", "noun"] },
@@ -308,4 +338,17 @@ export const integratedChineseVocabPart3: VocabItem[] = [
   { hanzi: "人山人海", pinyin: "renshanrenhai", pinyinDisplay: "rén shān rén hǎi", english: "huge crowds of people (lit. mountains and seas of people)", tags: ["IC3-L10"] },
   { hanzi: "挤", pinyin: "ji", pinyinDisplay: "jǐ", english: "crowded; to push against, to squeeze", tags: ["IC3-L10", "adjective", "verb"] },
   { hanzi: "短", pinyin: "duan", pinyinDisplay: "duǎn", english: "short", tags: ["IC3-L10", "adjective"] },
+  { hanzi: "省", pinyin: "sheng", pinyinDisplay: "shěng", english: "province (administrative division)", tags: ["IC3-L10", "noun"] },
+  { hanzi: "四季如春", pinyin: "sijiruchun", pinyinDisplay: "sìjì rú chūn", english: "spring-like all year round", tags: ["IC3-L10"] },
+  { hanzi: "少数", pinyin: "shaoshu", pinyinDisplay: "shǎoshù", english: "few, minority (lit. small number)", tags: ["IC3-L10", "noun"] },
+  { hanzi: "民族", pinyin: "minzu", pinyinDisplay: "mínzú", english: "ethnic group, nationality", tags: ["IC3-L10", "noun"] },
+  { hanzi: "南京", pinyin: "nanjing", pinyinDisplay: "Nánjīng", english: "Nanjing", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "哈尔滨", pinyin: "haerbin", pinyinDisplay: "Hā'ěrbīn", english: "Harbin", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "新疆", pinyin: "xinjiang", pinyinDisplay: "Xīnjiāng", english: "Xinjiang", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "长江", pinyin: "changjiang", pinyinDisplay: "Chángjiāng", english: "Yangtze River", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "黄河", pinyin: "huanghe", pinyinDisplay: "Huánghé", english: "Yellow River", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "天津", pinyin: "tianjin", pinyinDisplay: "Tiānjīn", english: "Tianjin", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "广州", pinyin: "guangzhou", pinyinDisplay: "Guǎngzhōu", english: "Guangzhou", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "深圳", pinyin: "shenzhen", pinyinDisplay: "Shēnzhèn", english: "Shenzhen", tags: ["IC3-L10", "proper noun"] },
+  { hanzi: "云南", pinyin: "yunnan", pinyinDisplay: "Yúnnán", english: "Yunnan", tags: ["IC3-L10", "proper noun"] },
 ];
