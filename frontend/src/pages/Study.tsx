@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
+import { isEnglishAnswerAcceptable } from '../lib/englishGrading';
 import type {
   Card,
   QuizMode,
@@ -399,24 +400,7 @@ export default function Study() {
     }
 
     if (quizMode === 'hanzi_to_english' || quizMode === 'pinyin_to_english') {
-      const parts = normalizedCorrect.split(/[;,/]/).map(p => p.trim()).filter(p => p.length > 0);
-
-      for (const part of parts) {
-        if (normalizedUser === part) {
-          return true;
-        }
-        if (part === normalizedUser) {
-          return true;
-        }
-      }
-
-      for (const part of parts) {
-        const partWords = part.split(/\s+/).filter(w => w.length > 2);
-        const userWords = normalizedUser.split(/\s+/);
-        if (partWords.length > 0 && partWords.every(pw => userWords.some(uw => uw === pw || uw.includes(pw)))) {
-          return true;
-        }
-      }
+      return isEnglishAnswerAcceptable(userAnswer, correctAnswer);
     }
 
     return false;

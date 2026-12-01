@@ -3,7 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import type { Card, Folder } from '../types';
 import { useAuth } from '../contexts/AuthContext';
-import { getCharacterSetFromSettings, getDisplayHanzi, getHanziAnswerVariants } from '../lib/hanziVariants';
+import { getCharacterSetFromSettings, getDisplayHanzi } from '../lib/hanziVariants';
+import CardPicker from '../components/CardPicker';
 
 export default function Folders() {
   const [selectedFolder, setSelectedFolder] = useState<Folder | null>(null);
@@ -14,8 +15,8 @@ export default function Folders() {
   const [editName, setEditName] = useState('');
   const [editDesc, setEditDesc] = useState('');
   const [showAddCards, setShowAddCards] = useState(false);
-  const [cardSearch, setCardSearch] = useState('');
   const [selectedCardIds, setSelectedCardIds] = useState<Set<string>>(new Set());
+  const [actionError, setActionError] = useState('');
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const characterSet = getCharacterSetFromSettings(user?.settings);
@@ -31,21 +32,29 @@ export default function Folders() {
     enabled: !!selectedFolder,
   });
 
-  const { data: allCardsData } = useQuery({
-    queryKey: ['cards', 'all'],
-    queryFn: () => api.getCards({ limit: 1000 }),
-    enabled: showAddCards,
-  });
-
   const createMutation = useMutation({
-    mutationFn: ({ name, desc }: { name: string; desc: string }) =>
-      api.createFolder(name, desc || undefined),
-    onSuccess: () => {
+    mutationFn: async ({ name, desc, cardIds }: { name: string; desc: string; cardIds: string[] }) => {
+      const folder = await api.createFolder(name, desc || undefined);
+      if (cardIds.length > 0) {
+        try {
+          await api.addCardsToFolder(folder.id, cardIds);
+        } catch {
+          return { folder, cardsFailed: true };
+        }
+      }
+      return { folder, cardsFailed: false };
+    },
+    onSuccess: ({ folder, cardsFailed }) => {
       queryClient.invalidateQueries({ queryKey: ['folders'] });
       setIsCreating(false);
       setNewFolderName('');
       setNewFolderDesc('');
+      if (!cardsFailed) setSelectedCardIds(new Set());
+      setSelectedFolder(folder);
+      if (cardsFailed) setShowAddCards(true);
+      setActionError(cardsFailed ? 'Folder created, but the cards could not be added. Please try adding them again.' : '');
     },
+    onError: () => setActionError('Could not create the folder. Please try again.'),
   });
 
   const updateMutation = useMutation({
@@ -73,8 +82,9 @@ export default function Folders() {
       queryClient.invalidateQueries({ queryKey: ['folders'] });
       setShowAddCards(false);
       setSelectedCardIds(new Set());
-      setCardSearch('');
+      setActionError('');
     },
+    onError: () => setActionError('Could not add the selected cards. Please try again.'),
   });
 
   const removeCardMutation = useMutation({
@@ -89,7 +99,8 @@ export default function Folders() {
   const handleCreateFolder = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newFolderName.trim()) return;
-    createMutation.mutate({ name: newFolderName.trim(), desc: newFolderDesc.trim() });
+    setActionError('');
+    createMutation.mutate({ name: newFolderName.trim(), desc: newFolderDesc.trim(), cardIds: Array.from(selectedCardIds) });
   };
 
   const handleUpdateFolder = (e: React.FormEvent) => {
@@ -124,14 +135,6 @@ export default function Folders() {
   };
 
   const folderCardIds = new Set(folderCards.map((c: Card) => c.id));
-  const filteredAllCards = (allCardsData?.cards || []).filter((c: Card) => {
-    if (folderCardIds.has(c.id)) return false;
-    if (!cardSearch) return true;
-    const s = cardSearch.toLowerCase();
-    return getHanziAnswerVariants(c).some((hanzi) => hanzi.includes(s))
-      || c.pinyinDisplay.toLowerCase().includes(s)
-      || c.english.toLowerCase().includes(s);
-  });
 
   // Drill-down view for a selected folder
   if (selectedFolder) {
@@ -163,6 +166,7 @@ export default function Folders() {
         </div>
 
         {/* Cards in folder */}
+        {actionError && <p role="alert" className="text-stamp-red text-sm mb-4">{actionError}</p>}
         {isLoadingCards ? (
           <div className="text-ink-light text-sm tracking-widest uppercase text-center py-16">Loading...</div>
         ) : folderCards.length === 0 ? (
@@ -200,49 +204,17 @@ export default function Folders() {
               <div className="p-4 sm:p-6 border-b border-border flex items-start justify-between gap-4">
                 <h2 className="font-display font-bold text-xl text-ink break-words">Add Cards to Folder</h2>
                 <button
-                  onClick={() => { setShowAddCards(false); setSelectedCardIds(new Set()); setCardSearch(''); }}
+                  onClick={() => { setShowAddCards(false); setSelectedCardIds(new Set()); setActionError(''); }}
                   className="text-ink-light hover:text-stamp-red transition"
                 >
                   ✕
                 </button>
               </div>
-              <div className="p-4 border-b border-border">
-                <input
-                  type="text"
-                  value={cardSearch}
-                  onChange={(e) => setCardSearch(e.target.value)}
-                  placeholder="Search cards..."
-                  className="w-full text-sm"
-                />
-              </div>
-              <div className="overflow-y-auto flex-1 p-4 space-y-2">
-                {filteredAllCards.length === 0 ? (
-                  <p className="text-ink-light text-sm text-center py-8">No cards to add</p>
-                ) : (
-                  filteredAllCards.map((card: Card) => (
-                    <button
-                      key={card.id}
-                      onClick={() => toggleCardSelection(card.id)}
-                      className={`w-full text-left p-3 border-2 transition-all flex items-center gap-4 min-w-0 ${
-                        selectedCardIds.has(card.id)
-                          ? 'border-stamp-red bg-stamp-red-light'
-                          : 'border-border hover:border-stamp-red'
-                      }`}
-                    >
-                      <span className="text-2xl font-kaiti text-stamp-red shrink-0">{getDisplayHanzi(card, characterSet)}</span>
-                      <div className="min-w-0">
-                        <div className="text-xs text-ink-light break-words">{card.pinyinDisplay}</div>
-                        <div className="text-sm text-ink break-words">{card.english}</div>
-                      </div>
-                      {selectedCardIds.has(card.id) && (
-                        <span className="ml-auto text-stamp-red text-xs font-bold shrink-0">✓</span>
-                      )}
-                    </button>
-                  ))
-                )}
+              <div className="overflow-y-auto flex-1 p-4">
+                <CardPicker selectedIds={selectedCardIds} onToggle={toggleCardSelection} characterSet={characterSet} excludedIds={folderCardIds} />
               </div>
               <div className="p-4 border-t border-border flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
-                <span className="text-xs text-ink-light">{selectedCardIds.size} selected</span>
+                <span className="text-xs text-stamp-red">{actionError}</span>
                 <button
                   onClick={handleAddCards}
                   disabled={selectedCardIds.size === 0 || addCardsMutation.isPending}
@@ -303,13 +275,18 @@ export default function Folders() {
                 className="w-full"
               />
             </div>
+            <div>
+              <p className="block text-xs tracking-wider uppercase text-ink-light mb-2">Choose cards (optional)</p>
+              <CardPicker selectedIds={selectedCardIds} onToggle={toggleCardSelection} characterSet={characterSet} />
+            </div>
+            {actionError && <p role="alert" className="text-stamp-red text-sm">{actionError}</p>}
             <div className="flex flex-col gap-3 sm:flex-row">
               <button type="submit" disabled={createMutation.isPending} className="vintage-btn vintage-btn-primary">
-                Create
+                Create Folder{selectedCardIds.size > 0 ? ` with ${selectedCardIds.size} cards` : ''}
               </button>
               <button
                 type="button"
-                onClick={() => { setIsCreating(false); setNewFolderName(''); setNewFolderDesc(''); }}
+                onClick={() => { setIsCreating(false); setNewFolderName(''); setNewFolderDesc(''); setSelectedCardIds(new Set()); setActionError(''); }}
                 className="vintage-btn"
               >
                 Cancel

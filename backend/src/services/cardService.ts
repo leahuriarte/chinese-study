@@ -88,6 +88,7 @@ export const cardService = {
       where.OR = [
         ...hanziSearches.map(hanzi => ({ hanzi: { contains: hanzi, mode: 'insensitive' } })),
         { pinyin: { contains: search, mode: 'insensitive' } },
+        { pinyinDisplay: { contains: search, mode: 'insensitive' } },
         { english: { contains: search, mode: 'insensitive' } },
       ];
     }
