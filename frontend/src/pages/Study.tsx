@@ -1190,7 +1190,7 @@ export default function Study() {
               </div>
 
               <div className="flex justify-center mb-6">
-                <div className="inline-flex border-2 border-border bg-paper">
+                <div className="inline-flex border-2 border-border bg-paper select-none" style={{ WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}>
                   <button
                     type="button"
                     onClick={() => setTextAnswerInputMode('typing')}
