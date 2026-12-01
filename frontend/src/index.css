@@ -78,6 +78,21 @@ body {
   background-color: var(--color-paper);
 }
 
+/* Keep pen gestures from selecting text anywhere on the study screen. */
+body.study-no-select,
+body.study-no-select * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.study-no-select input,
+body.study-no-select textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
 /* Stamp effect for Chinese characters */
 .stamp-text {
   color: var(--color-stamp-red);

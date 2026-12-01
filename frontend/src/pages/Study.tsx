@@ -177,6 +177,11 @@ const buildStudySessionPayload = (
 });
 
 export default function Study() {
+  useEffect(() => {
+    document.body.classList.add('study-no-select');
+    return () => document.body.classList.remove('study-no-select');
+  }, []);
+
   const { user } = useAuth();
   const characterSet = getCharacterSetFromSettings(user?.settings);
   const [mode, setMode] = useState<QuizMode>('hanzi_to_pinyin');
