@@ -472,7 +472,7 @@ export default function HandwrittenTextAnswer({
   }, [answerLanguage, hasDrawn, isRecognizing, onRecognizedSubmit, recognitionStatus]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 select-none" style={{ WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}>
       <div>
         <div className="flex items-center justify-between gap-3 mb-2">
           <label className="block text-xs tracking-wider uppercase text-ink-light">
